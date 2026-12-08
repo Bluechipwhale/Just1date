@@ -36,6 +36,7 @@ export const profileSchema = z
     bio: z.string().trim().min(20).max(1000),
     profession: z.string().trim().max(100),
     education: z.string().trim().max(100),
+    linkedin_url: z.union([z.literal(""), z.url().max(300)]),
     goal: z.enum([
       "serious",
       "marriage",

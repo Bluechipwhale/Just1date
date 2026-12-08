@@ -108,6 +108,11 @@ export function ProfileDetail({ id }: { id?: string }) {
             <p className="profile-profession">
               {p.profession || "Profession not shared"}
             </p>
+            {p.linkedin_url && (
+              <a className="profile-linkedin" href={p.linkedin_url} target="_blank" rel="noreferrer">
+                <span>in</span> View professional profile
+              </a>
+            )}
             <section className="profile-section profile-location">
               <div>
                 <h3>Location</h3>

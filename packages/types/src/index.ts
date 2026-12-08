@@ -29,6 +29,7 @@ export type Profile = {
   bio: string;
   profession: string;
   education: string;
+  linkedin_url?: string;
   gender: string;
   goal: string;
   interests: string[];

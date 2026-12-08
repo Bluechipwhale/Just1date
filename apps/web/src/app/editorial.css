@@ -201,6 +201,21 @@ textarea {
 .editorial-date-pills span { background: #f1e9e3; color: #734958; border-color: #e5d6cd; }
 .editorial-nav nav > a:not(.button), .editorial-footer a { color: #43515b; }
 .editorial-nav nav > a:not(.button):hover, .editorial-footer a:hover { color: #a95668; }
+
+/* Classic house style: restrained ink, warm paper, and traditional typography. */
+.editorial-landing { background: #fbfaf7; }
+.editorial-hero { border-radius: 10px; background: #1d2b34; }
+.editorial-hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -1.4px; }
+.editorial-hero h1 em { color: #d3a671; }
+.editorial-kicker { letter-spacing: 2.4px; font-size: 10px; }
+.editorial-person { border-radius: 8px; }
+.editorial-person-heart { border-radius: 50%; }
+.button, .premium-button { border-radius: 6px; box-shadow: 0 5px 12px #27364012; }
+.button.secondary { border-radius: 6px; }
+.profile-linkedin { display: inline-flex; align-items: center; gap: 9px; margin: 8px 0 18px; color: #416b87; font-size: 13px; font-weight: 600; text-decoration: none; }
+.profile-linkedin span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 3px; background: #416b87; color: white; font-size: 13px; font-weight: 700; }
+.profile-linkedin:hover { text-decoration: underline; }
+.form-helper { display: block; margin-top: -7px; color: #71808a; line-height: 1.5; }
 .editorial-nav {
   height: 112px;
   display: flex;

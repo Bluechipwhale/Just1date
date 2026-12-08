@@ -30,6 +30,7 @@ const initial: Fields = {
   bio: "",
   profession: "",
   education: "",
+  linkedin_url: "",
   goal: "serious",
   interests: [],
   values: [],
@@ -412,6 +413,8 @@ function Editor({ own, done }: { own: any; done: () => unknown }) {
           <>
             {field("profession", "Profession")}
             {field("education", "Education")}
+            {field("linkedin_url", "LinkedIn profile (optional)")}
+            <small className="form-helper">A discreet link helps people understand your professional background. It is never required to register.</small>
           </>
         )}
         {step === 10 && (
