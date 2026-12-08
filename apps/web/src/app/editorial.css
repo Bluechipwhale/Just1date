@@ -176,6 +176,31 @@ textarea {
   margin: auto;
   padding: 0 46px;
 }
+
+/* Professional positioning: quieter palette, sharper hierarchy, more considered motion. */
+:root {
+  --ink: #17212b;
+  --paper: #f7f8f6;
+  --muted: #65717b;
+  --line: #dce2e4;
+  --rose: #f1e9e3;
+  --pink: #a95668;
+  --plum: #20313d;
+}
+.editorial-hero { background: #172a36; }
+.editorial-hero::after { background: linear-gradient(90deg, #102530ed, #173847a8 48%, transparent 82%); }
+.editorial-hero h1 { font-weight: 500; line-height: 1.04; }
+.editorial-hero h1 em { color: #e2b98f; }
+.editorial-hero-copy > p { color: #dce8ea; }
+.editorial-people { gap: 18px; }
+.editorial-person { border-radius: 14px; box-shadow: 0 18px 42px #18313d12; }
+.editorial-person:hover { transform: translateY(-5px); box-shadow: 0 24px 50px #18313d20; }
+.editorial-values { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.editorial-values span { color: #43515b; }
+.editorial-values svg { color: var(--pink); }
+.editorial-date-pills span { background: #f1e9e3; color: #734958; border-color: #e5d6cd; }
+.editorial-nav nav > a:not(.button), .editorial-footer a { color: #43515b; }
+.editorial-nav nav > a:not(.button):hover, .editorial-footer a:hover { color: #a95668; }
 .editorial-nav {
   height: 112px;
   display: flex;

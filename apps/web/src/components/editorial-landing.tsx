@@ -41,19 +41,19 @@ export function EditorialLanding() {
           <ManagedPhoto slot="landing_hero" hero />
           <div className="editorial-hero-copy">
             <span className="editorial-kicker">
-              <Sparkles size={15} /> A LITTLE MORE INTENTIONAL
+              <Sparkles size={15} /> A PRIVATE, PROFESSIONAL INTRODUCTION
             </span>
             <h1>
-              Good chemistry.
+              Ambition meets
               <br />
-              Great conversation.
+              good chemistry.
               <br />
               <em>Just one date.</em>
             </h1>
             <p>
-              For the person you want to know a little more.
+              For accomplished people who value substance, discretion and time well spent.
               <br />
-              And the moments you’ll want to remember.
+              Meet someone whose life has room for yours.
             </p>
             <div className="editorial-hero-actions">
               <Link href="/auth/register" className="button">
@@ -63,10 +63,10 @@ export function EditorialLanding() {
                 Explore the app <ArrowRight size={18} />
               </Link>
             </div>
-            <small>21+ illustrative adults · Fictional preview available</small>
+            <small>21+ professionals · Curated introductions · Fictional preview available</small>
           </div>
           <div className="hero-caption">
-            <span>THE START OF A GOOD STORY</span>
+            <span>THE START OF A GOOD INTRODUCTION</span>
             <Heart size={18} />
           </div>
         </section>
@@ -94,8 +94,8 @@ export function EditorialLanding() {
             </h2>
           </div>
           <p>
-            Shared interests. A similar outlook. That easy kind of conversation.
-            Just1Date gives a connection room to become something more.
+            Shared interests. A similar outlook. A life built with intention.
+            Just1Date gives professionals a considered way to meet beyond the usual small talk.
           </p>
         </section>
         <section
@@ -169,15 +169,15 @@ export function EditorialLanding() {
             <span>Illustrative setting · No venue booking</span>
           </div>
           <div>
-            <span className="editorial-kicker">FROM A SPARK TO A STORY</span>
+              <span className="editorial-kicker">FROM AN INTRODUCTION TO A PLAN</span>
             <h2>
               A hello is lovely.
               <br />
               <em>A plan is better.</em>
             </h2>
             <p>
-              Coffee that turns into hours. A gallery you’ve both wanted to see.
-              Dinner with someone who makes you forget to check your phone.
+              Coffee between meetings. A gallery you’ve both wanted to see.
+              Dinner with someone who makes the calendar feel worth clearing.
             </p>
             <p>
               With Just One Date, choose an activity, propose a time and find a
