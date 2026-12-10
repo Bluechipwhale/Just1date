@@ -3,6 +3,33 @@ import { z } from "zod";
 import { registerSchema, loginSchema, isAdult } from "@just1date/validation";
 import { supabaseServer, configured } from "../../../lib/supabase-server";
 export async function POST(req: NextRequest) {
+  const workstation = process.env.WORKSTATION_MODE === "true";
+  if (workstation) {
+    try {
+      const { mode, ...input } = await req.json();
+      if (mode === "register") {
+        const p = registerSchema.parse(input);
+        if (!isAdult(p.date_of_birth))
+          return NextResponse.json({ error: "You must be at least 18 to join." }, { status: 400 });
+        const response = NextResponse.json({
+          message: "Your local demo account is ready. You can continue exploring.",
+          verified: true,
+          workstation: true,
+        });
+        response.cookies.set("j1d_workstation_user", p.email, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 86400 });
+        return response;
+      }
+      if (mode === "login") {
+        loginSchema.parse(input);
+        const response = NextResponse.json({ message: "Signed in to the local demo.", verified: true, workstation: true });
+        response.cookies.set("j1d_workstation_user", input.email, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 86400 });
+        return response;
+      }
+      if (mode === "recovery") return NextResponse.json({ message: "Recovery is not needed in local demo mode." });
+    } catch {
+      return NextResponse.json({ error: "Please check the fields and try again." }, { status: 400 });
+    }
+  }
   if (req.headers.get("origin") !== req.nextUrl.origin)
     return NextResponse.json(
       { error: "Please use the application to sign in." },
