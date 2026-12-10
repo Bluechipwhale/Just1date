@@ -23,6 +23,7 @@ const people = [
   },
 ];
 export function EditorialLanding() {
+  const showDemo = process.env.NEXT_PUBLIC_ENABLE_DEMO === "true" || process.env.WORKSTATION_MODE === "true";
   return (
     <div className="editorial-landing">
       <header className="editorial-nav">
@@ -59,11 +60,11 @@ export function EditorialLanding() {
               <Link href="/auth/register" className="button">
                 Start something real <ArrowUpRight size={18} />
               </Link>
-              <Link href="/demo" className="hero-preview">
-                Explore the app <ArrowRight size={18} />
+              <Link href={showDemo ? "/demo" : "/auth/register"} className="hero-preview">
+                {showDemo ? "Explore the app" : "See how it works"} <ArrowRight size={18} />
               </Link>
             </div>
-            <small>21+ professionals · Curated introductions · Fictional preview available</small>
+            <small>21+ professionals · Curated introductions · Privacy by design</small>
           </div>
           <div className="hero-caption">
             <span>THE START OF A GOOD INTRODUCTION</span>
@@ -98,7 +99,7 @@ export function EditorialLanding() {
             Just1Date gives professionals a considered way to meet beyond the usual small talk.
           </p>
         </section>
-        <section
+        {showDemo && <section
           className="editorial-people"
           aria-label="Fictional profile preview"
         >
@@ -129,11 +130,11 @@ export function EditorialLanding() {
               </span>
             </Link>
           ))}
-        </section>
-        <p className="editorial-image-disclosure">
+        </section>}
+        {showDemo && <p className="editorial-image-disclosure">
           These are fictional AI-created demo profiles, never verified or
           presented as real members.
-        </p>
+        </p>}
         <section className="editorial-steps">
           {[
             {
@@ -188,8 +189,8 @@ export function EditorialLanding() {
               <span>Art & curiosity</span>
               <span>Dinner for two</span>
             </div>
-            <Link href="/demo?view=dates" className="button">
-              Try a fictional date plan <ArrowUpRight size={18} />
+            <Link href={showDemo ? "/demo?view=dates" : "/auth/register"} className="button">
+              {showDemo ? "Try a fictional date plan" : "Create your date plan"} <ArrowUpRight size={18} />
             </Link>
           </div>
         </section>
