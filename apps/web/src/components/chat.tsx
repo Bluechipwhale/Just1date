@@ -17,7 +17,7 @@ import { Shell } from "./shell";
 import { QueryState } from "./query-state";
 import { api, json } from "../lib/client";
 import { realtimeClient } from "../lib/realtime";
-import { StartVideoCall } from "./call-invitation";
+import { StartAudioCall, StartVideoCall } from "./call-invitation";
 export function Chat({ id }: { id: string }) {
   const qc = useQueryClient();
   const [text, setText] = useState(""),
@@ -35,6 +35,7 @@ export function Chat({ id }: { id: string }) {
     refetchInterval: realtime ? false : 15000,
   });
   const me = useQuery({ queryKey: ["me"], queryFn: () => api("profiles/me") });
+  const videoUnlocked = Boolean((me.data as any)?.entitlements?.video_calls);
   const matches = useQuery({
     queryKey: ["matches"],
     queryFn: () => api<any[]>("matches"),
@@ -155,7 +156,8 @@ export function Chat({ id }: { id: string }) {
             {realtime ? "Live updates connected" : "Checking for new messages"}
           </span>
         </div>
-        {match && <StartVideoCall conversationId={id} />}
+        {match && <StartAudioCall conversationId={id} />}
+        {match && <StartVideoCall conversationId={id} videoUnlocked={videoUnlocked} />}
         {match && (
           <Link
             className="square-control"

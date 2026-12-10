@@ -3,11 +3,11 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Video, PhoneOff } from "lucide-react";
+import { Video, Phone, PhoneOff, LockKeyhole } from "lucide-react";
 import type { VideoCall } from "@just1date/types";
 import { api, json } from "../lib/client";
 import { useCallUpdates } from "../lib/use-call-updates";
-export function StartVideoCall({ conversationId }: { conversationId: string }) {
+export function StartVideoCall({ conversationId, audioOnly = false, videoUnlocked = false }: { conversationId: string; audioOnly?: boolean; videoUnlocked?: boolean }) {
   const router = useRouter(),
     operation = useRef<string | null>(null);
   const config = useQuery({
@@ -26,27 +26,32 @@ export function StartVideoCall({ conversationId }: { conversationId: string }) {
     },
     onSuccess: (call) => {
       operation.current = null;
-      router.push(`/calls/${call.id}`);
+      router.push(`/calls/${call.id}${audioOnly ? "?mode=audio" : ""}`);
     },
   });
   return (
     <div className="call-invite-control">
       <button
         className="square-control"
-        aria-label="Start video call"
+        aria-label={audioOnly ? "Start audio call" : "Start video call"}
         title={
-          config.data?.enabled
-            ? "Invite to a video call"
-            : "Video calls are temporarily unavailable"
+          !audioOnly && !videoUnlocked
+            ? "Video dates are for paid members"
+            : config.data?.enabled
+              ? audioOnly ? "Start an audio call" : "Invite to a video date"
+              : "Calling is temporarily unavailable"
         }
-        disabled={!config.data?.enabled || start.isPending}
+        disabled={!config.data?.enabled || start.isPending || (!audioOnly && !videoUnlocked)}
         onClick={() => start.mutate()}
       >
-        <Video size={21} />
+        {!audioOnly && !videoUnlocked ? <LockKeyhole size={19} /> : audioOnly ? <Phone size={20} /> : <Video size={21} />}
       </button>
       {start.error && <p role="alert">{start.error.message}</p>}
     </div>
   );
+}
+export function StartAudioCall({ conversationId }: { conversationId: string }) {
+  return <StartVideoCall conversationId={conversationId} audioOnly videoUnlocked />;
 }
 export function IncomingCall() {
   const connected = useCallUpdates();

@@ -72,7 +72,7 @@ function CallAudio({ track }: { track?: RemoteAudioTrack }) {
   return <audio ref={ref} autoPlay />;
 }
 const terminal = new Set(["ended", "declined", "cancelled", "missed"]);
-export function VideoCallScreen({ id }: { id: string }) {
+export function VideoCallScreen({ id, audioOnly = false }: { id: string; audioOnly?: boolean }) {
   useCallUpdates(id);
   const roomRef = useRef<Room | null>(null);
   const [joined, setJoined] = useState(false),
@@ -232,7 +232,7 @@ export function VideoCallScreen({ id }: { id: string }) {
           ← Back to conversation
         </Link>
         <span>
-          <ShieldCheck size={17} /> JUST1DATE VIDEO DATE
+          <ShieldCheck size={17} /> JUST1DATE {audioOnly ? "AUDIO DATE" : "VIDEO DATE"}
         </span>
       </header>
       <QueryState
@@ -259,15 +259,15 @@ export function VideoCallScreen({ id }: { id: string }) {
                   : data.status === "ringing"
                     ? data.is_caller
                       ? "Your invitation is on its way. Waiting for them to accept…"
-                      : "You’ve been invited to a video date."
-                    : "You’re both ready. Join when you feel comfortable."}
+                    : `You’ve been invited to an ${audioOnly ? "audio" : "video"} date.`
+                    : `You’re both ready. Join when you feel comfortable.`}
             </p>
           </div>
           {!ended && (
             <>
               <div className="video-date-stage">
-                <VideoSurface track={remote} label={data.other_name} />
-                <VideoSurface track={local} label="You" local />
+                <VideoSurface track={audioOnly ? undefined : remote} label={data.other_name} />
+                <VideoSurface track={audioOnly ? undefined : local} label="You" local />
                 <CallAudio track={audio} />
               </div>
               <div className="video-date-controls">
@@ -291,19 +291,19 @@ export function VideoCallScreen({ id }: { id: string }) {
                 )}
                 {data.status === "accepted" && !joined && (
                   <button className="button" disabled={busy} onClick={join}>
-                    {busy ? "Connecting…" : "Join video call"}
+                    {busy ? "Connecting…" : `Join ${audioOnly ? "audio" : "video"} call`}
                   </button>
                 )}
                 {joined && (
                   <>
-                    <button
+                    {!audioOnly && <button
                       aria-label={camera ? "Turn camera off" : "Turn camera on"}
                       aria-pressed={camera}
                       disabled={busy}
                       onClick={() => toggle("camera")}
                     >
                       {camera ? <Video /> : <VideoOff />}
-                    </button>
+                    </button>}
                     <button
                       aria-label={
                         mic ? "Mute microphone" : "Turn microphone on"
@@ -336,7 +336,7 @@ export function VideoCallScreen({ id }: { id: string }) {
                   aria-label={
                     data.status === "ringing"
                       ? "Cancel invitation"
-                      : "End video call"
+                      : `End ${audioOnly ? "audio" : "video"} call`
                   }
                   disabled={busy}
                   onClick={() => action("end")}
