@@ -56,7 +56,7 @@ export function Welcome() {
         <p>{slide.text}</p>
       </div>
       <small className="welcome-disclosure">
-        Original AI-created illustrative photography
+        Illustrative photography
       </small>
       <div className="carousel-dots" aria-label="Introduction slides">
         {slides.map((s, i) => (

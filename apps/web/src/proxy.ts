@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 export function proxy(req: NextRequest) {
   if (
-    process.env.WORKSTATION_MODE === "true" &&
+    !process.env.VERCEL && process.env.WORKSTATION_MODE === "true" &&
     ["/discover", "/matches", "/messages", "/dates", "/likes", "/profile"].some(
       (path) => req.nextUrl.pathname === path || req.nextUrl.pathname.startsWith(`${path}/`),
     )

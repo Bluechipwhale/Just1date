@@ -228,10 +228,7 @@ export function DatePlanner({
                   <Link className="button" href="/discover">
                     Discover connections
                   </Link>
-                  <Link className="pink-link" href="/demo">
-                    Try the fictional interactive preview{" "}
-                    <ArrowUpRight size={15} />
-                  </Link>
+
                 </>
               )}
             </div>

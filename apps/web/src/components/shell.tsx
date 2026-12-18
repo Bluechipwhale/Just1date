@@ -13,7 +13,6 @@ import {
   UserRound,
   Settings,
   Bell,
-  Sparkles,
   ChevronLeft,
   SlidersHorizontal,
   CalendarHeart,
@@ -27,7 +26,6 @@ const primary = [
 ] as const;
 const secondary = [
   ["Likes", "/likes", Heart],
-  ["App preview", "/demo", Sparkles],
   ["Get the app", "/download", Copy],
   ["Safety Center", "/safety", ShieldCheck],
   ["Settings", "/settings", Settings],

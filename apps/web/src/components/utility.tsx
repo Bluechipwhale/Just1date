@@ -34,7 +34,7 @@ export function Utility({
           notifications: "Your updates",
           blocked: "Your boundaries",
           verification: "Trust, thoughtfully earned",
-          matchmaker: "Your AI matchmaker",
+          matchmaker: "Your matchmaker",
         }[kind]
       }
     >
@@ -97,8 +97,8 @@ export function Utility({
       {kind === "matchmaker" && (
         <div className="form-card">
           <p>
-            AI uses explicit shared interests and intentions. Suggestions are
-            editable and are never sent for you. Premium and enabled AI service
+            Matching uses explicit shared interests and intentions. Suggestions are
+            editable and are never sent for you. Premium and an enabled matching service
             are required.
           </p>
           <label>

@@ -11,19 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Brand } from "./brand";
-const people = [
-  { name: "Amara", age: 28, profession: "Product designer", city: "Lagos" },
-  { name: "Tomi", age: 31, profession: "Architect", city: "Abuja" },
-  { name: "Zara", age: 27, profession: "Creative strategist", city: "Lagos" },
-  {
-    name: "Daniel",
-    age: 30,
-    profession: "Software engineer",
-    city: "Port Harcourt",
-  },
-];
 export function EditorialLanding() {
-  const showDemo = process.env.NEXT_PUBLIC_ENABLE_DEMO === "true" || process.env.WORKSTATION_MODE === "true";
   return (
     <div className="editorial-landing">
       <header className="editorial-nav">
@@ -60,11 +48,11 @@ export function EditorialLanding() {
               <Link href="/auth/register" className="button">
                 Start something real <ArrowUpRight size={18} />
               </Link>
-              <Link href={showDemo ? "/demo" : "/auth/register"} className="hero-preview">
-                {showDemo ? "Explore the app" : "See how it works"} <ArrowRight size={18} />
+              <Link href="#approach" className="hero-preview">
+                See how it works <ArrowRight size={18} />
               </Link>
             </div>
-            <small>21+ professionals · Curated introductions · Privacy by design</small>
+            <small>Adult professionals · Curated introductions · Privacy by design</small>
           </div>
           <div className="hero-caption">
             <span>THE START OF A GOOD INTRODUCTION</span>
@@ -99,42 +87,7 @@ export function EditorialLanding() {
             Just1Date gives professionals a considered way to meet beyond the usual small talk.
           </p>
         </section>
-        {showDemo && <section
-          className="editorial-people"
-          aria-label="Fictional profile preview"
-        >
-          {people.map((p) => (
-            <Link
-              href="/demo"
-              className="editorial-person"
-              key={p.name}
-              aria-label={`Explore the fictional ${p.name} demo`}
-            >
-              <img
-                src={`/images/editorial/${p.name.toLowerCase()}.webp`}
-                alt={`${p.name}, a fictional AI-created demo adult aged ${p.age}`}
-                loading="lazy"
-                width={750}
-                height={1000}
-              />
-              <span className="editorial-demo-tag">AI-created · Demo</span>
-              <div>
-                <span>{p.city}</span>
-                <h3>
-                  {p.name}, {p.age}
-                </h3>
-                <p>{p.profession}</p>
-              </div>
-              <span className="editorial-person-heart" aria-hidden="true">
-                <Heart size={20} />
-              </span>
-            </Link>
-          ))}
-        </section>}
-        {showDemo && <p className="editorial-image-disclosure">
-          These are fictional AI-created demo profiles, never verified or
-          presented as real members.
-        </p>}
+
         <section className="editorial-steps">
           {[
             {
@@ -189,8 +142,8 @@ export function EditorialLanding() {
               <span>Art & curiosity</span>
               <span>Dinner for two</span>
             </div>
-            <Link href={showDemo ? "/demo?view=dates" : "/auth/register"} className="button">
-              {showDemo ? "Try a fictional date plan" : "Create your date plan"} <ArrowUpRight size={18} />
+            <Link href="/dates" className="button">
+              Plan a date <ArrowUpRight size={18} />
             </Link>
           </div>
         </section>
@@ -237,8 +190,7 @@ export function EditorialLanding() {
           <Link href="/download">Get the app</Link>
         </nav>
         <small>
-          Original AI-created illustrative photography. Real member profiles
-          remain separate.
+          Photography is illustrative. People pictured are not members.
         </small>
       </footer>
     </div>

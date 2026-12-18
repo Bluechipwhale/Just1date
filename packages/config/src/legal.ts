@@ -7,7 +7,7 @@ export const legalDocuments: Record<
     paragraphs: [
       "JUST1DATE is intended for adults aged 18 or above who meet the applicable platform minimum. Accounts must use truthful information and respect other members.",
       "Do not impersonate others, solicit money deceptively, harass, threaten or post illegal content. Reports are reviewed by a human moderation process.",
-      "Compatibility and AI suggestions are informational. They cannot establish identity, guarantee safety or predict a relationship.",
+      "Compatibility and automated suggestions are informational. They cannot establish identity, guarantee safety or predict a relationship.",
       "Before launch, counsel must finalize entity/contact details, governing law, disputes, liability, consent, termination, jurisdiction-specific age rules and consumer rights.",
     ],
   },
@@ -16,7 +16,7 @@ export const legalDocuments: Record<
     paragraphs: [
       "The implementation uses account details, age, explicit preferences, profile content and interactions to provide authentication, discovery, messaging and moderation. Private date of birth, contacts and verification evidence must not appear in discovery.",
       "Location collection requires permission. City-based discovery works without precise coordinates. Verification documents require strict staff access and retention deadlines.",
-      "AI is disabled by default. When enabled, explicit interests, intentions and communication preferences may be sent to the configured provider. AI does not automatically send messages or make bans.",
+      "Automated assistance is disabled by default. When enabled, explicit interests, intentions and communication preferences may be sent to the configured provider. The service does not automatically send messages or make bans.",
       "Before launch, document the controller, legal bases, processors, international transfers, rights/contact process, retention schedules, backup erasure and incident handling. Account erasure processing and comprehensive exports remain release gates.",
     ],
   },

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 const cookie = "j1d_demo";
 async function proxy(req: NextRequest) {
+  if (process.env.VERCEL || process.env.WORKSTATION_MODE !== "true") return new NextResponse(null, { status: 404 });
   if (req.method === "POST" && req.headers.get("origin") !== req.nextUrl.origin)
     return NextResponse.json(
       { error: { message: "Please use this application to try the preview." } },

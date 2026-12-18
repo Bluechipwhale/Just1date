@@ -26,6 +26,27 @@ beforeAll(async () => {
 });
 afterAll(async () => db?.close());
 
+it("provisions five isolated accounts with private, paused profiles", async () => {
+  await db.exec("begin");
+  try {
+    await db.exec(`
+      insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data)
+      select gen_random_uuid(), 'release-' || i || '@example.test', null,
+             '{"date_of_birth":"1995-01-01"}'::jsonb
+      from generate_series(1,5) as i;
+      update public.profiles set visible=false, paused=true
+      where user_id in (select id from auth.users where email like 'release-%@example.test');
+    `);
+    const result = await db.query(`
+      select id from auth.users join public.profiles on user_id=id
+      where email like 'release-%@example.test' and paused and not visible
+    `);
+    expect(result.rows).toHaveLength(5);
+  } finally {
+    await db.exec("rollback");
+  }
+});
+
 it("installs the complete schema and matches authoritative migration checksums", async () => {
   const ledger = await db.query<{ name: string; checksum: string }>(
     "select name,checksum from public.schema_migrations order by name",

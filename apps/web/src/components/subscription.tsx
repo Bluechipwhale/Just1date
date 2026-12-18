@@ -90,7 +90,7 @@ export function Subscription() {
               <li>Matches and messaging</li>
               {p.entitlements.see_likes && <li>See who likes you</li>}
               {p.entitlements.advanced_filters && <li>Advanced preferences</li>}
-              {p.entitlements.ai && <li>AI assistance when enabled</li>}
+              {p.entitlements.ai && <li>Conversation suggestions when enabled</li>}
             </ul>
             {p.code === "free" ? (
               <span className="plan-status">Included with your account</span>

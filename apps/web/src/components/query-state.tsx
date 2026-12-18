@@ -45,9 +45,7 @@ export function QueryState({
           <Link className="text-link" href="/auth/login">
             Already a member? Sign in
           </Link>
-          <Link className="text-link" href="/demo">
-            Try the app with 4 demo profiles
-          </Link>
+
         </div>
       </State>
     );
@@ -74,13 +72,7 @@ export function QueryState({
           <Link className="text-link" href="/auth/login">
             Sign in
           </Link>
-          {!staff &&
-            error instanceof ClientError &&
-            (error.status === 0 || error.status >= 500) && (
-              <Link className="text-link" href="/demo">
-                Explore a fictional preview while the service recovers
-              </Link>
-            )}
+
         </div>
       </State>
     );
